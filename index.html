@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run for Life - ร่วมบริจาควิ่งด้วยใจ เพื่อจัดซื้ออุปกรณ์เครื่องมือทางการแพทย์ 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="ร่วมบริจาคในโครงการ Run for Life - วิ่งด้วยใจ เพื่อจัดซื้ออุปกรณ์เครื่องมือทางการแพทย์ โครงการ 72 Years Kajonkiet School Group Fun Run 2026">
+  <meta name="keywords" content="Run for Life, วิ่งด้วยใจ, Kajonkiet School, Fun Run 2026, บริจาค, อุปกรณ์ทางการแพทย์">
+  <meta property="og:title" content="Run for Life - ร่วมบริจาคเพื่อจัดซื้ออุปกรณ์ทางการแพทย์">
+  <meta property="og:description" content="ร่วมเป็นส่วนหนึ่งในการช่วยเหลือเพื่อนมนุษย์ สมทบทุนจัดซื้ออุปกรณ์และเครื่องมือทางการแพทย์">
+  <meta property="og:image" content="assets/donation-info.jpg">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Config Bar for Admin Setup -->
+    <div class="config-bar">
+      <div class="config-info">
+        <i class="fa-solid fa-circle-dot" id="status-icon" style="color: #e53e3e;"></i>
+        <span id="status-text">ยังไม่ได้เชื่อมต่อ Google Sheet (ใช้โหมดจำลอง)</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="config-btn" id="open-config-btn"><i class="fa-solid fa-gear"></i> ตั้งค่าระบบ</button>
+        <button class="config-btn" id="open-guide-btn" style="border-color: var(--secondary); color: var(--secondary);"><i class="fa-solid fa-book"></i> วิธีเชื่อมต่อ Google Sheet</button>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <header>
+      <span class="badge">Kajonkiet School Group Fun Run 2026</span>
+      <h1>Run for Life – วิ่งด้วยใจ เพื่อจัดซื้ออุปกรณ์เครื่องมือทางการแพทย์</h1>
+      <p>รายได้หลังหักค่าใช้จ่ายจะนำไปสมทบทุนจัดซื้ออุปกรณ์และเครื่องมือทางการแพทย์ เพื่อส่งต่อการรักษาและช่วยเหลือผู้ป่วยและชุมชน</p>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <div class="main-grid">
+      
+      <!-- Info Card (Left) -->
+      <section class="card info-card" aria-label="ช่องทางการโอนเงินบริจาค">
+        <div class="card-header">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          <h2>ช่องทางการโอนเงินบริจาค</h2>
+        </div>
+        <div class="card-body" style="display: flex; flex-direction: column; flex-grow: 1;">
+          <div class="image-container">
+            <img src="assets/donation-info.jpg" alt="ช่องทางรับบริจาค ธนาคารกสิกรไทย และ QR Code PromptPay" class="donation-banner-img">
+          </div>
+          
+          <div class="account-details">
+            <h3><i class="fa-solid fa-bank"></i> รายละเอียดบัญชีธนาคาร</h3>
+            
+            <div class="detail-row">
+              <span class="detail-label">ธนาคาร</span>
+              <span class="detail-value">กสิกรไทย (Kasikornbank)</span>
+            </div>
+            
+            <div class="detail-row">
+              <span class="detail-label">ชื่อบัญชี</span>
+              <span class="detail-value">
+                โรงเรียนขจรเกียรติพัฒนา โดย น.ส. ธิดาพร เหล่าวิเศษกุล
+                <button class="copy-btn" data-copy="โรงเรียนขจรเกียรติพัฒนา โดย น.ส. ธิดาพร เหล่าวิเศษกุล" title="คัดลอกชื่อบัญชี"><i class="fa-regular fa-copy"></i></button>
+              </span>
+            </div>
+            
+            <div class="detail-row">
+              <span class="detail-label">เลขที่บัญชี</span>
+              <span class="detail-value">
+                <strong>102-2-44858-5</strong>
+                <button class="copy-btn" data-copy="1022448585" title="คัดลอกเลขที่บัญชี"><i class="fa-regular fa-copy"></i></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Card (Right) -->
+      <section class="card" aria-label="แบบฟอร์มส่งหลักฐานการบริจาค">
+        <!-- Form Content -->
+        <div id="donation-form-container">
+          <div class="card-header">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <h2>ส่งหลักฐานการโอนเงิน</h2>
+          </div>
+          <div class="card-body">
+            <form id="donation-form">
+              <!-- Name & Surname -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">ชื่อ <span class="required">*</span></label>
+                  <input type="text" id="first-name" required placeholder="สมชาย">
+                </div>
+                <div class="form-group">
+                  <label for="last-name">นามสกุล <span class="required">*</span></label>
+                  <input type="text" id="last-name" required placeholder="ดีใจ">
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="form-group">
+                <label for="phone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+                <input type="tel" id="phone" required placeholder="0891234567" pattern="[0-9]{9,10}" title="กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก">
+              </div>
+
+              <!-- Donation Amount -->
+              <div class="form-group">
+                <label for="amount">จำนวนเงินบริจาค (บาท) <span class="required">*</span></label>
+                <div class="amount-presets">
+                  <button type="button" class="preset-btn" data-amount="100">100 ฿</button>
+                  <button type="button" class="preset-btn" data-amount="300">300 ฿</button>
+                  <button type="button" class="preset-btn" data-amount="500">500 ฿</button>
+                  <button type="button" class="preset-btn" data-amount="1000">1000 ฿</button>
+                </div>
+                <input type="number" id="amount" required min="1" placeholder="ระบุจำนวนเงินอื่น ๆ">
+              </div>
+
+              <!-- Transfer Date & Time -->
+              <div class="form-group">
+                <label for="transfer-time">วันเวลาที่โอนเงิน <span class="required">*</span></label>
+                <input type="datetime-local" id="transfer-time" required>
+              </div>
+
+              <!-- Slip Attachment -->
+              <div class="form-group">
+                <label>แนบหลักฐานการโอนเงิน (สลิป) <span class="required">*</span></label>
+                <div class="upload-zone" id="drop-zone">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <p>ลากไฟล์สลิปมาวางที่นี่ หรือคลิกเพื่ออัปโหลด</p>
+                  <span>รองรับไฟล์ภาพ JPEG, PNG ขนาดไม่เกิน 5MB</span>
+                  <input type="file" id="slip-file" class="file-input" accept="image/jpeg,image/png" required>
+                </div>
+                
+                <!-- Slip Preview -->
+                <div class="preview-container" id="preview-box">
+                  <img src="" alt="ภาพสลิปที่อัปโหลด" class="preview-img" id="preview-image">
+                  <button type="button" class="remove-preview" id="remove-preview-btn" title="ลบภาพสลิป">&times;</button>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="spinner" id="btn-spinner"></span>
+                <span id="btn-text"><i class="fa-solid fa-heart"></i> ยืนยันการร่วมบริจาค</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="success-container">
+          <div class="success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2>ขอขอบคุณในความกรุณา!</h2>
+          <p>
+            เราได้รับข้อมูลและสลิปการบริจาคของคุณแล้ว<br>
+            รายได้ทั้งหมดจะนำไปสนับสนุนการซื้ออุปกรณ์เครื่องมือแพทย์ในโครงการ<br>
+            <strong>"72 Years Kajonkiet school Group Fun Run 2026"</strong>
+          </p>
+          <div style="background-color: var(--primary-light); padding: 1rem; border-radius: var(--border-radius-md); margin-bottom: 2rem; border: 1px dashed rgba(27, 94, 32, 0.2);">
+            <p style="margin: 0; font-size: 0.95rem; color: var(--primary); font-weight: 500;">
+              ข้อมูลของคุณได้บันทึกลง Google Sheets แล้วเรียบร้อย
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" id="reset-form-btn">ทำการส่งข้อมูลเพิ่มเติม</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <span class="cat-mascot">🐱</span>
+      <p>ขอบพระคุณทุกน้ำใจที่ร่วมสนับสนุนโครงการ</p>
+      <p style="font-weight: 600; color: var(--primary);">Every Donation Saves Lives ❤️</p>
+      <p style="font-size: 0.75rem; margin-top: 1rem; opacity: 0.7;">&copy; 2026 72 Years Kajonkiet School Group Fun Run. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Setup Guide Modal -->
+  <div class="modal-overlay" id="guide-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>คู่มือการเชื่อมต่อ Google Sheets</h3>
+        <button class="close-modal" id="close-guide-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>สร้าง <strong>Google Sheets</strong> ใหม่ใน Google Drive ของคุณ</li>
+          <li>ที่เมนูด้านบน คลิก <strong>ส่วนขยาย (Extensions)</strong> &gt; <strong>Apps Script</strong></li>
+          <li>คัดลอกโค้ดสคริปต์ด้านล่างนี้ไปวางแทนที่โค้ดเดิมทั้งหมด:</li>
+        </ol>
+        
+        <div class="code-container" style="position: relative;">
+          <button class="copy-code-btn" id="copy-script-btn">คัดลอกโค้ด</button>
+          <pre class="code-block" id="script-code-block">
+/* กำลังโหลดสคริปต์... */
+          </pre>
+        </div>
+        
+        <ol start="4">
+          <li>กดบันทึกโครงการ (รูปแผ่นดิสก์)</li>
+          <li>คลิกปุ่ม <strong>การทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong>การใช้งานใหม่ (New deployment)</strong></li>
+          <li>เลือกประเภทเป็น <strong>เว็บแอป (Web app)</strong></li>
+          <li>ตั้งค่ารายละเอียดดังนี้:
+            <ul>
+              <li><strong>เรียกใช้เป็น (Execute as):</strong> ฉัน (อีเมลของคุณ)</li>
+              <li><strong>ผู้มีสิทธิ์เข้าถึง (Who has access):</strong> ทุกคน (Anyone)</li>
+            </ul>
+          </li>
+          <li>กดปุ่ม <strong>ทำให้ใช้งานได้ (Deploy)</strong> และอนุญาตสิทธิ์การเข้าถึงข้อมูลให้เรียบร้อย</li>
+          <li>คัดลอก <strong>URL เว็บแอป (Web App URL)</strong> ที่ได้</li>
+          <li>นำมาวางในช่อง <strong>"ตั้งค่าระบบ"</strong> บนหน้าเว็บนี้</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Config Modal -->
+  <div class="modal-overlay" id="config-modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>ตั้งค่าระบบเชื่อมต่อ Google Sheet</h3>
+        <button class="close-modal" id="close-config-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="config-form">
+          <div class="form-group">
+            <label for="web-app-url">Google Apps Script Web App URL</label>
+            <input type="text" id="web-app-url" placeholder="https://script.google.com/macros/s/.../exec">
+            <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">
+              * หากปล่อยว่างไว้ ระบบจะทำรายการแบบจำลองลงบนเบราว์เซอร์แทน
+            </span>
+          </div>
+          <button type="submit" class="submit-btn" style="padding: 0.75rem;"><i class="fa-solid fa-save"></i> บันทึกการตั้งค่า</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-message">
+    <i class="fa-solid fa-circle-info" id="toast-icon"></i>
+    <span id="toast-text">ข้อความแจ้งเตือน</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
